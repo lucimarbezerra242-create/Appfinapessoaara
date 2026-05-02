@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Finanças Pessoais | Clássico & Organizado</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f7fc;
+    font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+    color: #1a2c3e;
+}
+
+/* Menu lateral clássico */
+.sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    padding: 32px 20px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    border-right: 1px solid #e2e8f0;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar h2 {
+    color: #1e6f5c;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin-bottom: 32px;
+    border-left: 4px solid #1e6f5c;
+    padding-left: 16px;
+}
+
+.menu-item {
+    padding: 12px 16px;
+    margin: 8px 0;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #2c3e50;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.menu-item:hover {
+    background: #e6f7f2;
+    border-color: #1e6f5c;
+    color: #1e6f5c;
+    transform: translateX(4px);
+}
+
+/* Conteúdo principal */
+.content {
+    padding: 20px 28px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 12px 24px;
+    border-radius: 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2edf2;
+    margin-bottom: 20px;
+}
+
+.menu-btn {
+    font-size: 24px;
+    cursor: pointer;
+    background: #f1f5f9;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    transition: 0.2s;
+    color: #1e6f5c;
+}
+
+.menu-btn:hover {
+    background: #1e6f5c;
+    color: white;
+}
+
+.relogio {
+    margin: 8px 0 16px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    background: #ffffffcc;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 40px;
+    border: 1px solid #cbd5e1;
+    color: #2d4a6e;
+    backdrop-filter: blur(2px);
+}
+
+/* Páginas */
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards suaves */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1;
+    min-width: 160px;
+    background: white;
+    padding: 20px 16px;
+    border-radius: 28px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+    border: 1px solid #dee9ef;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+    border-color: #1e6f5c;
+}
+
+.card h4 {
+    color: #5a6e7c;
+    font-weight: 500;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.card p {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e6f5c;
+    margin: 0;
+}
+
+/* Resumo das movimentações na home */
+.resumo-home {
+    background: white;
+    border-radius: 28px;
+    padding: 20px;
+    margin-top: 12px;
+    border: 1px solid #e2edf2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.resumo-home h3 {
+    color: #1e2f3d;
+    font-weight: 600;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lista-resumo {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-resumo {
+    background: #f9fbfd;
+    padding: 12px 16px;
+    border-radius: 18px;
+    border-left: 4px solid #1e6f5c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: 0.1s;
+}
+
+.item-resumo span:first-child {
+    font-weight: 500;
+    color: #2c4e6e;
+}
+
+.valor-receita {
+    color: #2b7a4b;
+    font-weight: 600;
+}
+
+.valor-despesa {
+    color: #c75c3e;
+    font-weight: 600;
+}
+
+.data-resumo {
+    font-size: 0.7rem;
+    color: #7f8c8d;
+}
+
+/* Formulários suaves */
+input, select, button {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 8px;
+    border-radius: 20px;
+    border: 1px solid #cbdbe0;
+    background: white;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    outline: none;
+    color: #1e2f3d;
+}
+
+input:focus, select:focus {
+    border-color: #1e6f5c;
+    box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.1);
+}
+
+button {
+    background: #1e6f5c;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+button:hover {
+    background: #155a4b;
+    transform: scale(0.98);
+}
+
+.lista {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.item {
+    background: white;
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    transition: 0.15s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.item:hover {
+    background: #fefdf8;
+    border-color: #cbdbe0;
+}
+
+.item button {
+    width: auto;
+    padding: 6px 18px;
+    margin: 8px 6px 0 0;
+    background: #eef2f6;
+    color: #2c3e50;
+    font-weight: normal;
+    border-radius: 30px;
+    font-size: 0.75rem;
+}
+
+.item button:first-of-type {
+    background: #e6f0ec;
+    color: #1e6f5c;
+}
+
+.item button:last-of-type {
+    background: #fde7e4;
+    color: #bc5a3c;
+}
+
+/* Calculadora clean */
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+    background: white;
+    padding: 20px;
+    border-radius: 36px;
+    border: 1px solid #e2e8f0;
+}
+
+.calc-grid button {
+    background: #f8fafc;
+    color: #1e6f5c;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 0;
+    padding: 14px 0;
+    border-radius: 40px;
+    border: 1px solid #dee5ed;
+}
+
+.calc-grid button:active {
+    background: #1e6f5c;
+    color: white;
+}
+
+#display {
+    background: #f9fbfd;
+    font-size: 1.8rem;
+    text-align: right;
+    font-family: monospace;
+    padding: 18px;
+    border-radius: 32px;
+    border: 1px solid #d0dfe8;
+}
+
+footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 20px;
+    color: #8ba0ae;
+    font-size: 0.7rem;
+    border-top: 1px solid #dce5ec;
+}
+
+/* Scroll suave */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef2f5;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b9cfda;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- MENU LATERAL CLÁSSICO -->
+<div class="sidebar" id="menu">
+    <h2>📋 Finanças</h2>
+    <div class="menu-item" onclick="trocar('home')">🏠 Início</div>
+    <div class="menu-item" onclick="trocar('mov')">📊 Movimentações</div>
+    <div class="menu-item" onclick="trocar('atividades')">📜 Atividades</div>
+    <div class="menu-item" onclick="trocar('calculadora')">🧮 Calculadora</div>
+    <div class="menu-item" onclick="resetarDados()" style="background:#fceaea; border-color:#e0b3b3;">🗑️ Resetar dados</div>
+</div>
+
+<div class="content">
+<div class="topbar">
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <span style="font-weight: 600; font-size: 1.2rem;">💰 Minhas Finanças</span>
+</div>
+<div class="relogio" id="relogio">📅 Carregando...</div>
+
+<!-- HOME - DASHBOARD PRINCIPAL -->
+<div id="home" class="page active">
+    <div class="cards">
+        <div class="card" onclick="trocar('mov')">
+            <h4>💰 Receitas</h4>
+            <p id="totalR">R$ 0</p>
+        </div>
+        <div class="card" onclick="trocar('mov')">
+            <h4>📉 Despesas</h4>
+            <p id="totalD">R$ 0</p>
+        </div>
+        <div class="card" onclick="trocar('mov')">
+            <h4>⚖️ Saldo</h4>
+            <p id="saldo">R$ 0</p>
+        </div>
+    </div>
+
+    <!-- RESUMO DAS ÚLTIMAS TRANSAÇÕES (NA TELA PRINCIPAL) -->
+    <div class="resumo-home">
+        <h3>📋 Resumo das últimas movimentações</h3>
+        <div id="resumoLista" class="lista-resumo">
+            <!-- as últimas transações aparecerão aqui dinamicamente -->
+        </div>
+    </div>
+</div>
+
+<!-- MOVIMENTAÇÕES -->
+<div id="mov" class="page">
+    <h3>➕ Nova movimentação</h3>
+    <input type="text" id="desc" placeholder="Descrição (ex: Salário, Mercado)" autocomplete="off">
+    <input type="number" id="valor" step="0.01" placeholder="Valor (R$)" autocomplete="off">
+    <input type="date" id="data">
+    <select id="tipo">
+        <option value="receita">💚 Receita (+)</option>
+        <option value="despesa">❤️ Despesa (-)</option>
+    </select>
+    <button id="btnAdd" onclick="adicionarMovimento()">✨ Adicionar / Atualizar</button>
+    <div id="listaMov" class="lista"></div>
+</div>
+
+<!-- ATIVIDADES -->
+<div id="atividades" class="page">
+    <h3>📋 Histórico de atividades</h3>
+    <div id="listaAtividades" class="lista"></div>
+</div>
+
+<!-- CALCULADORA -->
+<div id="calculadora" class="page">
+    <h3>🧮 Calculadora simples</h3>
+    <input type="text" id="displayCalc" readonly placeholder="0">
+    <div class="calc-grid">
+        <button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button onclick="addCalc('/')">÷</button>
+        <button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button onclick="addCalc('*')">×</button>
+        <button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button onclick="addCalc('-')">-</button>
+        <button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="calcularResultado()">=</button><button onclick="addCalc('+')">+</button>
+        <button onclick="limparCalc()" style="background:#fee2e2;">C</button><button onclick="backspaceCalc()" style="background:#e2e8f0;">⌫</button>
+    </div>
+</div>
+<footer>Desenvolvido por ARACILDO BERTO • Simplicidade e organização</footer>
+</div>
+
+<script>
+// ---------- DADOS ----------
+let transacoes = [];      // {desc, valor, data, tipo}
+let historicoAtividades = [];
+let indiceEdicao = -1;
+
+// Carregar do localStorage
+function carregarDados() {
+    const storedTransacoes = localStorage.getItem("financas_transacoes");
+    const storedHistorico = localStorage.getItem("financas_historico");
+    if(storedTransacoes) transacoes = JSON.parse(storedTransacoes);
+    if(storedHistorico) historicoAtividades = JSON.parse(storedHistorico);
+    if(!Array.isArray(transacoes)) transacoes = [];
+    if(!Array.isArray(historicoAtividades)) historicoAtividades = [];
+}
+function salvarTudo() {
+    localStorage.setItem("financas_transacoes", JSON.stringify(transacoes));
+    localStorage.setItem("financas_historico", JSON.stringify(historicoAtividades));
+}
+
+// Adicionar log com timestamp
+function registrarLog(mensagem) {
+    const agora = new Date();
+    const dataHora = `${agora.toLocaleDateString()} ${agora.toLocaleTimeString()}`;
+    historicoAtividades.unshift(`[${dataHora}] ${mensagem}`);
+    if(historicoAtividades.length > 45) historicoAtividades.pop();
+    salvarTudo();
+    atualizarTelaCompleta();
+}
+
+// Atualizar tudo: totais, lista de mov, resumo home, atividades
+function atualizarTelaCompleta() {
+    // 1. Atualizar resumo das transações (na home)
+    const resumoDiv = document.getElementById("resumoLista");
+    const listaMovDiv = document.getElementById("listaMov");
+    const atividadesDiv = document.getElementById("listaAtividades");
+    
+    if(resumoDiv) resumoDiv.innerHTML = "";
+    if(listaMovDiv) listaMovDiv.innerHTML = "";
+    if(atividadesDiv) atividadesDiv.innerHTML = "";
+    
+    let totalReceitas = 0;
+    let totalDespesas = 0;
+    
+    // Exibir últimas 5 transações no resumo da home
+    const ultimasTransacoes = [...transacoes].reverse().slice(0, 6);
+    if(ultimasTransacoes.length === 0 && resumoDiv) {
+        resumoDiv.innerHTML = `<div class="item-resumo" style="justify-content:center; color:#8899aa;">Nenhuma movimentação ainda. Adicione no menu "Movimentações".</div>`;
+    } else {
+        ultimasTransacoes.forEach(t => {
+            const valorFormat = t.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            const classeValor = t.tipo === "receita" ? "valor-receita" : "valor-despesa";
+            const sinal = t.tipo === "receita" ? "+" : "-";
+            if(resumoDiv) {
+                resumoDiv.innerHTML += `
+                <div class="item-resumo">
+                    <div>
+                        <strong>📌 ${escapeHtml(t.desc)}</strong><br>
+                        <span class="data-resumo">📅 ${t.data || '—'}</span>
+                    </div>
+                    <span class="${classeValor}">${sinal} R$ ${valorFormat}</span>
+                </div>`;
+            }
+        });
+    }
+    
+    // Preencher lista de movimentações (tela Movimentações)
+    if(transacoes.length === 0 && listaMovDiv) {
+        listaMovDiv.innerHTML = `<div class="item" style="text-align:center;">Nenhum lançamento. Clique em Adicionar.</div>`;
+    } else {
+        transacoes.forEach((item, idx) => {
+            if(item.tipo === "receita") totalReceitas += item.valor;
+            else totalDespesas += item.valor;
+            
+            const valorLocal = item.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            const tipoTexto = item.tipo === "receita" ? "💚 Receita" : "❤️ Despesa";
+            if(listaMovDiv) {
+                listaMovDiv.innerHTML += `
+                <div class="item">
+                    <div><strong>📅 ${escapeHtml(item.data)}</strong> • ${escapeHtml(item.desc)}</div>
+                    <div style="font-weight:500; margin:6px 0;">💰 R$ ${valorLocal}  ${tipoTexto}</div>
+                    <div>
+                        <button onclick="editarTransacao(${idx})">✏️ Editar</button>
+                        <button onclick="removerTransacao(${idx})">🗑️ Excluir</button>
+                    </div>
+                </div>`;
+            }
+        });
+    }
+    
+    // Atualizar cards da home
+    document.getElementById("totalR").innerHTML = `R$ ${totalReceitas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+    document.getElementById("totalD").innerHTML = `R$ ${totalDespesas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+    const saldoTotal = totalReceitas - totalDespesas;
+    const saldoElem = document.getElementById("saldo");
+    saldoElem.innerHTML = `R$ ${saldoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+    if(saldoTotal >= 0) saldoElem.style.color = "#1e6f5c";
+    else saldoElem.style.color = "#c75c3e";
+    
+    // Atividades
+    if(atividadesDiv) {
+        if(historicoAtividades.length === 0) atividadesDiv.innerHTML = `<div class="item">Nenhuma atividade registrada.</div>`;
+        else {
+            historicoAtividades.slice(0, 22).forEach(log => {
+                atividadesDiv.innerHTML += `<div class="item">📌 ${escapeHtml(log)}</div>`;
+            });
+        }
+    }
+}
+
+// Adicionar / Editar movimento
+function adicionarMovimento() {
+    const desc = document.getElementById("desc").value.trim();
+    const valor = parseFloat(document.getElementById("valor").value);
+    const data = document.getElementById("data").value;
+    const tipo = document.getElementById("tipo").value;
+    
+    if(!desc) { alert("Por favor, preencha a descrição."); return; }
+    if(isNaN(valor) || valor <= 0) { alert("Informe um valor válido maior que zero."); return; }
+    if(!data) { alert("Selecione uma data."); return; }
+    
+    const novaTransacao = { desc, valor, data, tipo };
+    
+    if(indiceEdicao >= 0 && indiceEdicao < transacoes.length) {
+        const antiga = transacoes[indiceEdicao];
+        transacoes[indiceEdicao] = novaTransacao;
+        registrarLog(`✏️ Editado: "${antiga.desc}" → "${desc}" (R$ ${valor.toFixed(2)})`);
+        indiceEdicao = -1;
+        document.getElementById("btnAdd").innerText = "✨ Adicionar / Atualizar";
+    } else {
+        transacoes.push(novaTransacao);
+        registrarLog(`➕ Adicionado ${tipo === "receita" ? "Receita" : "Despesa"}: ${desc} - R$ ${valor.toFixed(2)}`);
+    }
+    
+    // Limpar campos
+    document.getElementById("desc").value = "";
+    document.getElementById("valor").value = "";
+    document.getElementById("data").value = "";
+    document.getElementById("tipo").value = "receita";
+    
+    salvarTudo();
+    atualizarTelaCompleta();
+}
+
+function editarTransacao(index) {
+    if(index >= transacoes.length) return;
+    const t = transacoes[index];
+    document.getElementById("desc").value = t.desc;
+    document.getElementById("valor").value = t.valor;
+    document.getElementById("data").value = t.data;
+    document.getElementById("tipo").value = t.tipo;
+    indiceEdicao = index;
+    document.getElementById("btnAdd").innerText = "✏️ Atualizar Movimento";
+    document.getElementById("mov").scrollIntoView({ behavior: "smooth" });
+}
+
+function removerTransacao(index) {
+    if(index >= transacoes.length) return;
+    const removido = transacoes[index];
+    registrarLog(`❌ Removido: ${removido.desc} (R$ ${removido.valor.toFixed(2)})`);
+    transacoes.splice(index, 1);
+    if(indiceEdicao === index) {
+        indiceEdicao = -1;
+        document.getElementById("btnAdd").innerText = "✨ Adicionar / Atualizar";
+        document.getElementById("desc").value = "";
+        document.getElementById("valor").value = "";
+        document.getElementById("data").value = "";
+    } else if(indiceEdicao > index) indiceEdicao--;
+    salvarTudo();
+    atualizarTelaCompleta();
+}
+
+function resetarDados() {
+    if(confirm("Deseja realmente resetar TODOS os dados? Essa ação é irreversível.")) {
+        transacoes = [];
+        historicoAtividades = [];
+        indiceEdicao = -1;
+        salvarTudo();
+        registrarLog("🔄 Todos os dados foram resetados.");
+        atualizarTelaCompleta();
+        // limpar campos do formulário
+        document.getElementById("desc").value = "";
+        document.getElementById("valor").value = "";
+        document.getElementById("data").value = "";
+        document.getElementById("btnAdd").innerText = "✨ Adicionar / Atualizar";
+        alert("Dados limpos com sucesso!");
+    }
+}
+
+// Calculadora clássica
+function addCalc(val) {
+    const disp = document.getElementById("displayCalc");
+    let current = disp.value;
+    if(current === "Erro" || current === "Infinity") disp.value = "";
+    if(current === "" && (val === '*' || val === '/' || val === '+' || val === '-')) return;
+    disp.value = current + val;
+}
+function limparCalc() { document.getElementById("displayCalc").value = ""; }
+function backspaceCalc() {
+    let d = document.getElementById("displayCalc");
+    d.value = d.value.slice(0, -1);
+}
+function calcularResultado() {
+    let display = document.getElementById("displayCalc");
+    let expr = display.value;
+    if(expr.trim() === "") return;
+    try {
+        let calcExpr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+        let result = eval(calcExpr);
+        display.value = (isNaN(result) || !isFinite(result)) ? "Erro" : parseFloat(result.toFixed(8));
+    } catch(e) { display.value = "Erro"; }
+}
+
+// Utilitários
+function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+        if(m === '&') return '&amp;';
+        if(m === '<') return '&lt;';
+        if(m === '>') return '&gt;';
+        return m;
+    });
+}
+
+function atualizarRelogio() {
+    const relogioDiv = document.getElementById("relogio");
+    if(relogioDiv) {
+        const agora = new Date();
+        relogioDiv.innerHTML = `📅 ${agora.toLocaleDateString('pt-BR')}  ⏱️ ${agora.toLocaleTimeString('pt-BR')}`;
+    }
+}
+
+function trocar(pagina) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(pagina).classList.add("active");
+    const menuDiv = document.getElementById("menu");
+    if(menuDiv.classList.contains("active")) menuDiv.classList.remove("active");
+    // Se for para movimentações, normalizar botão
+    if(pagina === "mov") {
+        const btn = document.getElementById("btnAdd");
+        if(btn && indiceEdicao === -1) btn.innerText = "✨ Adicionar / Atualizar";
+        else if(btn && indiceEdicao >= 0) btn.innerText = "✏️ Atualizar Movimento";
+    }
+}
+
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+document.addEventListener("click", function(e) {
+    const menu = document.getElementById("menu");
+    const btn = document.querySelector(".menu-btn");
+    if(menu && menu.classList.contains("active") && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove("active");
+    }
+});
+
+// inicialização
+function init() {
+    carregarDados();
+    if(transacoes.length === 0 && historicoAtividades.length === 0) {
+        registrarLog("📌 Bem-vindo! Comece adicionando suas movimentações.");
+    }
+    atualizarTelaCompleta();
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+    
+    const descField = document.getElementById("desc");
+    const valorField = document.getElementById("valor");
+    const onEnter = (e) => { if(e.key === "Enter") adicionarMovimento(); };
+    if(descField) descField.addEventListener("keypress", onEnter);
+    if(valorField) valorField.addEventListener("keypress", onEnter);
+}
+
+window.trocar = trocar;
+window.toggleMenu = toggleMenu;
+window.adicionarMovimento = adicionarMovimento;
+window.editarTransacao = editarTransacao;
+window.removerTransacao = removerTransacao;
+window.resetarDados = resetarDados;
+window.addCalc = addCalc;
+window.limparCalc = limparCalc;
+window.calcularResultado = calcularResultado;
+window.backspaceCalc = backspaceCalc;
+
+init();
+</script>
+</body>
+</html>
